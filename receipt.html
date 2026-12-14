@@ -39,9 +39,8 @@
         .arc { position: absolute; border-radius: 50%; }
         .arc-lilac { width: 280px; height: 280px; right: -134px; top: -155px; background: #f5eef5; }
         .arc-green { width: 170px; height: 170px; right: -79px; top: -100px; background: #eef5e3; }
-        .header { position: relative; height: 135px; padding: 40px 37px 0 40px; display: flex; justify-content: space-between; }
+        .header { position: relative; height: 124px; padding: 6px 37px 0 40px; display: flex; align-items: center; justify-content: space-between; }
         .logo { display: block; width: 208px; margin: -1px 0 0 -1px; }
-        .tagline { margin-top: 10px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
         .title { text-align: right; color: var(--purple); }
         .title h1 { margin: -6px 0 0; font-size: 35px; line-height: 44px; font-weight: 800; letter-spacing: .8px; white-space: nowrap; }
         .title .ar { font-size: 20px; line-height: 26px; font-weight: 600; }
@@ -120,17 +119,16 @@
         .grand-val span { font-size: 12px; font-weight: 600; margin-right: 2px; }
 
         /* Footer */
-        .thanks { margin-top: 14px; padding: 13px 19px; border-radius: 12px; background: var(--purple-dark); color: #fff; break-inside: avoid; }
+        .thanks { margin: 18px 0 20px; padding: 13px 19px; border-radius: 12px; background: var(--purple-dark); color: #fff; break-inside: avoid; }
         .thanks-title { font-size: 13.5px; line-height: 20px; font-weight: 700; color: #b0d159; }
         .thanks-text { margin-top: 5px; }
         .thanks-by { margin-top: 3px; font-size: 11px; color: #d9cfdb; }
-        .legal { margin: 7px 0 20px; text-align: right; font-size: 10.5px; font-weight: 500; color: var(--muted); }
 
         @media print {
             body { display: block; padding: 0; background: #fff; }
             .no-print-bar { display: none; }
             .sheet { min-height: 0; box-shadow: none; }
-            .legal { margin-bottom: 0; }
+            .thanks { margin-bottom: 0; }
         }
     </style>
 </head>
@@ -219,8 +217,7 @@
                         ${card('from', 'CUSTOMER DETAILS', [
                             ['Name', data.PatientName],
                             ['Emirates ID', data.EmiratesID],
-                            ['Mobile', data.Mobile],
-                            ['Email', data.Email]
+                            ['Mobile', data.Mobile]
                         ])}
                         ${card('to', 'DELIVER TO', [
                             ['Address', data.DeliveryAddress],
@@ -329,7 +326,6 @@
                     <div class="header">
                         <div>
                             <img class="logo" src="${LOGO}" alt="Medicina Pharmacy">
-                            <div class="tagline">Your neighbourhood pharmacy, delivered.</div>
                         </div>
                         <div class="title">${isTaxInvoice
                             ? `<h1>TAX INVOICE</h1><div class="ar" lang="ar" dir="rtl" style="text-align:right">فاتورة ضريبية</div><div class="title-trn">TRN <b>${esc(data.TRN)}</b></div>`
@@ -353,7 +349,6 @@
                             <div class="thanks-by">Email - 800Medicina@medicina.ae</div>
                             <div class="thanks-by">Toll-Free Contact No - 800 MEDICINA (800 63342462)</div>
                         </div>
-                        <div class="legal">This is a computer-generated ${isTaxInvoice ? 'invoice' : 'receipt'} for ${hasInsurance ? 'insurance claim and ' : ''}record purposes.</div>
                     </div>`;
             }
 
